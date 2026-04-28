@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@500&family=Nunito+Sans:ital,opsz,wght@0,6..12,900;1,6..12,900&family=Roboto+Slab:wght@400&family=Roboto:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6EC1E4;
+  --color-secondary: #54595F;
+  --color-text: #4B4B69;
+  --color-accent: #61CE70;
+  --color-dark: #070735;
+  --color-light: #FBFBFE;
+  --color-warm: #EDB654;
+  --color-teal: #46AC9C;
+
+  --font-nunito: "Nunito Sans", sans-serif;
+  --font-heebo: "Heebo", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-serif: "Roboto Slab", serif;
+}
+
+:root {
+  --color-primary: #6EC1E4;
+  --color-secondary: #54595F;
+  --color-text: #4B4B69;
+  --color-accent: #61CE70;
+  --color-dark: #070735;
+  --color-light: #FBFBFE;
+  --color-warm: #EDB654;
+  --color-teal: #46AC9C;
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-text);
+  font-family: var(--font-roboto);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-nunito);
+  font-weight: 900;
+  letter-spacing: -1.9px;
+  line-height: 1.1;
+}
+
+h3, h4 {
+  font-family: var(--font-heebo);
+  font-weight: 500;
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+}
+
+.custom-cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  position: fixed;
+  top: -10px;
+  left: -10px;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease-out;
+}
+
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button {
+    cursor: none;
+  }
+}
+
+/* Smooth Scroll Lenis Fixes */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling {
+  pointer-events: none;
+}
